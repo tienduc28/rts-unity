@@ -6,6 +6,14 @@ namespace RTS.Units
 {
     public class BaseBuilding : AbstractCommandable
     {
+        public int QueueSize => buildingQueue.Count;
+
+        [field: SerializeField] public float CurrentQueueStartTime { get; private set; }
+        [field: SerializeField] public UnitSO BuildingUnit { get; private set; }
+
+        public delegate void QueueUpdatedEvent(UnitSO[] unitsInQueue);
+        public event QueueUpdatedEvent OnQueueUpdated;
+
         private readonly Queue<UnitSO> buildingQueue = new(MAX_QUEUE_SIZE);
         private const int MAX_QUEUE_SIZE = 5;
 
@@ -22,17 +30,28 @@ namespace RTS.Units
             {
                 StartCoroutine(DoBuildUnit());
             }
+            else
+            {
+                OnQueueUpdated?.Invoke(buildingQueue.ToArray());
+            }
         }
 
         private IEnumerator DoBuildUnit()
         {
+
             while (buildingQueue.Count > 0)
             {
-                UnitSO currentUnit = buildingQueue.Peek();
-                yield return new WaitForSeconds(currentUnit.BuildTime);
-                Instantiate(currentUnit.Prefab, transform.position, Quaternion.identity);
+                BuildingUnit = buildingQueue.Peek();
+                CurrentQueueStartTime = Time.time;
+                OnQueueUpdated?.Invoke(buildingQueue.ToArray());
+
+                yield return new WaitForSeconds(BuildingUnit.BuildTime);
+
+                Instantiate(BuildingUnit.Prefab, transform.position, Quaternion.identity);
                 buildingQueue.Dequeue();
             }
+
+            OnQueueUpdated?.Invoke(buildingQueue.ToArray());
         }
     }
 }
