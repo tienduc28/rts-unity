@@ -8,6 +8,7 @@ namespace RTS.UI.Containers
 {
     public class BuildingBuildingUI : MonoBehaviour, IUIElement<BaseBuilding>
     {
+        [SerializeField] private UIBuildQueueButton[] unitButtons;
         [SerializeField] private ProgressBar progressBar;
 
         private Coroutine buildCoroutine;
@@ -18,9 +19,25 @@ namespace RTS.UI.Containers
             gameObject.SetActive(true);
             building = item;
             building.OnQueueUpdated += HandleQueueUpdated;
-
+            SetUpUnitButton();
             buildCoroutine = StartCoroutine(UpdateUnitProgress());
         }
+
+        private void SetUpUnitButton()
+        {
+            int i = 0;
+            for (; i < building.QueueSize; i++)
+            {
+                int index = i;
+                unitButtons[i].EnableFor(building.Queue[i], () => building.CancelBuildingUnit(index));
+            }
+
+            for (; i < unitButtons.Length; i++)
+            {
+                unitButtons[i].Disable();
+            }
+        }
+
 
         public void Disable()
         {
@@ -40,6 +57,8 @@ namespace RTS.UI.Containers
             {
                 buildCoroutine = StartCoroutine(UpdateUnitProgress());
             }
+
+            SetUpUnitButton();
         }
 
         private IEnumerator UpdateUnitProgress()
@@ -54,6 +73,8 @@ namespace RTS.UI.Containers
                 progressBar.SetProgress(progress);
                 yield return null;
             }
+
+            buildCoroutine = null;
         }
     }
 }

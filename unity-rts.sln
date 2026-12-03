@@ -133,6 +133,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Unity.Burst.Editor", "Unity
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Unity.AI.Image", "Unity.AI.Image.csproj", "{5733d01f-5610-46c8-fbcf-45197008e24b}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Assembly-CSharp", "Assembly-CSharp.csproj", "{485896ca-3265-61db-cde0-84b1c0b2edcc}"
+EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Unity.AI.Generators.UI", "Unity.AI.Generators.UI.csproj", "{75ceca01-5a2c-3288-d591-022f5fbd8b39}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Unity.Rider.Editor", "Unity.Rider.Editor.csproj", "{c6f7f101-e4ee-0c1d-6d50-8fc813ecdd4a}"
@@ -150,8 +152,6 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Unity.AI.Search.Editor", "Unity.AI.Search.Editor.csproj", "{eccfde18-0aa3-dbbb-b9da-4f7bf0dc6862}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Unity.AI.Assistant.Agent.Dynamic.Extension.Editor", "Unity.AI.Assistant.Agent.Dynamic.Extension.Editor.csproj", "{483da941-a735-23c3-3878-f7a62fb94cdb}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Assembly-CSharp", "Assembly-CSharp.csproj", "{485896ca-3265-61db-cde0-84b1c0b2edcc}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UnityEditor.UI", "UnityEditor.UI.csproj", "{ab6e1a03-31ef-83ac-7bb2-320cd167920a}"
 EndProject
@@ -412,6 +412,8 @@ Global
 		{0f173acc-4a00-e8bf-3782-e6b607e72561}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{5733d01f-5610-46c8-fbcf-45197008e24b}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{5733d01f-5610-46c8-fbcf-45197008e24b}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{485896ca-3265-61db-cde0-84b1c0b2edcc}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{485896ca-3265-61db-cde0-84b1c0b2edcc}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{75ceca01-5a2c-3288-d591-022f5fbd8b39}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{75ceca01-5a2c-3288-d591-022f5fbd8b39}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{c6f7f101-e4ee-0c1d-6d50-8fc813ecdd4a}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
@@ -430,8 +432,6 @@ Global
 		{eccfde18-0aa3-dbbb-b9da-4f7bf0dc6862}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{483da941-a735-23c3-3878-f7a62fb94cdb}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{483da941-a735-23c3-3878-f7a62fb94cdb}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{485896ca-3265-61db-cde0-84b1c0b2edcc}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{485896ca-3265-61db-cde0-84b1c0b2edcc}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{ab6e1a03-31ef-83ac-7bb2-320cd167920a}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{ab6e1a03-31ef-83ac-7bb2-320cd167920a}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{14a9fd52-f83b-1123-d869-122bb812a008}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
